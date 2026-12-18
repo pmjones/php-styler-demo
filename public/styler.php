@@ -1,5 +1,6 @@
 <?php
 use Sapien\Request;
+use PhpStyler\Exception;
 use PhpStyler\Styler;
 use PhpStyler\Format\DeclarationFormat;
 
@@ -18,7 +19,14 @@ $styler = new Styler(
 );
 
 $code = $request->input['original_code'] ?? '';
-$code = $styler($code);
+
+try {
+    $code = $styler($code);
+} catch (Exception $e) {
+    echo htmlspecialchars($e->getMessage());
+    exit();
+}
+
 $highlighter = new \Highlight\Highlighter();
 $highlighted = $highlighter->highlight('php', $code);
 echo $highlighted->value;
